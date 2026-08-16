@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Grade Scenario Builder</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#fff;--text:#1f2937;--muted:#6b7280;
+  --blue:#1f4e78;--light:#d9eaf7;--green:#e2f0d9;--yellow:#fff2cc;
+  --border:#d1d5db;--marker:#8b5cf6
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:1100px;margin:auto;padding:24px}
+.hero{background:var(--blue);color:white;padding:24px;border-radius:16px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;line-height:1.45}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric{background:var(--green);padding:14px;border-radius:12px;border:1px solid #c7ddbd}
+.metric .label{font-size:13px;color:var(--muted);margin-bottom:5px}.metric .value{font-size:24px;font-weight:700}
+.pointbox{border:1px solid var(--border);border-radius:12px;padding:15px;background:#fafafa}.pointbox h3{margin:0 0 12px}
+.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+label{font-weight:700;font-size:13px;display:block}
+input[type=number]{width:100%;margin-top:6px;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:16px;background:var(--yellow)}
+input[type=range]{width:100%;margin:14px 0 4px}
+.sliderbox{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fafafa}
+.sliderbox .big{font-size:24px;font-weight:700;color:var(--blue)}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.small{color:var(--muted);font-size:13px;line-height:1.45}
+.scenario{background:var(--light);border-left:5px solid var(--blue);padding:14px;border-radius:10px;font-size:17px;line-height:1.5}
+.combo{background:#eef5fb;border:2px solid #9cc2df}
+button{border:none;background:var(--blue);color:white;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+.marker-wrap{position:relative;height:34px;margin-top:2px}
+.marker-line{position:absolute;top:0;width:2px;height:13px;background:var(--marker);transform:translateX(-1px)}
+.marker-label{position:absolute;top:14px;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.compare-row{font-size:12px;color:var(--muted);margin-top:6px}
+.switchrow{display:flex;align-items:center;gap:8px;margin-top:12px}
+.switchrow input{width:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid var(--border);padding:9px;text-align:center}th{background:var(--light)}
+@media(max-width:820px){.grid2,.grid3,.grid4,.fields{grid-template-columns:1fr}.wrap{padding:14px}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<h1>Student Grade Scenario Builder</h1>
+<p>Edit points earned, points possible, or percentage, then compare your actual points with different Formative, Summative, combined coursework, and Final Exam scenarios.</p>
+</div>
+
+<div class="card">
+<h2>1. Enter or Test Points and Percentages</h2>
+<p class="small"><strong>Everything below is editable.</strong> The calculator only uses information you provide. If Points Earned and Points Possible are present, Percentage is calculated. If Percentage and Points Possible are present, Points Earned can be calculated.</p>
+
+<div class="grid3">
+<div class="pointbox">
+<h3>Formative</h3>
+<div class="fields">
+<label>Points Earned<input id="fEarned" type="number" min="0" step="0.1" value="230"></label>
+<label>Points Possible<input id="fPossible" type="number" min="0.1" step="0.1" value="270"></label>
+<label>Percentage<input id="fPercentInput" type="number" min="0" max="100" step="0.1"></label>
+</div>
+<p class="small">30% of coursework</p>
+</div>
+
+<div class="pointbox">
+<h3>Summative</h3>
+<div class="fields">
+<label>Points Earned<input id="sEarned" type="number" min="0" step="0.1" value="530"></label>
+<label>Points Possible<input id="sPossible" type="number" min="0.1" step="0.1" value="630"></label>
+<label>Percentage<input id="sPercentInput" type="number" min="0" max="100" step="0.1"></label>
+</div>
+<p class="small">70% of coursework</p>
+</div>
+
+<div class="pointbox">
+<h3>Final Exam</h3>
+<div class="fields">
+<label>Points Earned<input id="finalEarned" type="number" min="0" step="0.1" value="80"></label>
+<label>Points Possible<input id="finalPossible" type="number" min="0.1" step="0.1" value="100"></label>
+<label>Percentage<input id="finalPercentInput" type="number" min="0" max="100" step="0.1"></label>
+</div>
+<p class="small">10% of final course grade</p>
+</div>
+</div>
+</div>
+
+<div class="card combo">
+<h2>2. Combined Coursework — Formative + Summative Only</h2>
+<p class="small">This section is editable. It combines coursework outside of the Final Exam. Editing the combined percentage changes the combined earned-points amount for planning purposes; it does not silently rewrite the separate Formative or Summative categories.</p>
+
+<div class="fields">
+<label>Combined Points Earned<input id="comboEarnedInput" type="number" min="0" step="0.1"></label>
+<label>Combined Points Possible<input id="comboPossibleInput" type="number" min="0.1" step="0.1"></label>
+<label>Combined Raw Percentage<input id="comboPercentInput" type="number" min="0" max="100" step="0.1"></label>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+<div class="metric"><div class="label">Official Weighted Coursework %</div><div id="comboWeightedPct" class="value">—</div></div>
+<div class="metric"><div class="label">Combined Points Reference</div><div id="comboPointsReference" class="value">—</div></div>
+</div>
+
+<p class="small"><strong>Note:</strong> Combined raw percentage is a planning tool. The official class coursework grade remains 30% Formative + 70% Summative.</p>
+</div>
+
+<div class="grid4">
+<div class="metric"><div class="label">Coursework Grade</div><div id="currentCoursework" class="value">—</div></div>
+<div class="metric"><div class="label">Coursework Letter</div><div id="currentLetter" class="value">—</div></div>
+<div class="metric"><div class="label">Final Course Grade</div><div id="enteredFinalGrade" class="value">—</div></div>
+<div class="metric"><div class="label">Final Letter</div><div id="enteredFinalLetter" class="value">—</div></div>
+</div>
+
+<div class="card">
+<h2>3. Build an If–Then Scenario With Sliders</h2>
+<p class="small">The purple marker under each slider shows your current points-based percentage. The large number shows the IF scenario you are testing.</p>
+
+<div class="grid3">
+<div class="sliderbox">
+<label>If my Formative percentage becomes...</label>
+<div class="big"><span id="formativeLabel">0</span>%</div>
+<input id="formativeSlider" type="range" min="0" max="100" step="1">
+<div class="ends"><span>0%</span><span>100%</span></div>
+<div class="marker-wrap"><span id="fMarkerLine" class="marker-line"></span><span id="fMarkerLabel" class="marker-label">Current</span></div>
+<div id="fCompare" class="compare-row">—</div>
+</div>
+
+<div class="sliderbox">
+<label>If my Summative percentage becomes...</label>
+<div class="big"><span id="summativeLabel">0</span>%</div>
+<input id="summativeSlider" type="range" min="0" max="100" step="1">
+<div class="ends"><span>0%</span><span>100%</span></div>
+<div class="marker-wrap"><span id="sMarkerLine" class="marker-line"></span><span id="sMarkerLabel" class="marker-label">Current</span></div>
+<div id="sCompare" class="compare-row">—</div>
+</div>
+
+<div class="sliderbox">
+<label>If my Final Exam percentage becomes...</label>
+<div class="big"><span id="finalLabel">0</span>%</div>
+<input id="finalSlider" type="range" min="0" max="100" step="1">
+<div class="ends"><span>0%</span><span>100%</span></div>
+<div class="marker-wrap"><span id="finMarkerLine" class="marker-line"></span><span id="finMarkerLabel" class="marker-label">Current</span></div>
+<div id="finCompare" class="compare-row">—</div>
+</div>
+</div>
+
+<div class="sliderbox" style="margin-top:14px">
+<label>If my Formative and Summative percentages BOTH become...</label>
+<div class="big"><span id="combinedSliderLabel">0</span>%</div>
+<input id="combinedSlider" type="range" min="0" max="100" step="1">
+<div class="ends"><span>0%</span><span>100%</span></div>
+<div class="marker-wrap"><span id="comboMarkerLine" class="marker-line"></span><span id="comboMarkerLabel" class="marker-label">Current combined</span></div>
+<div id="comboCompare" class="compare-row">—</div>
+
+<label class="switchrow">
+<input id="lockTogether" type="checkbox">
+<span>Use combined slider to make Formative and Summative percentages match</span>
+</label>
+</div>
+
+<div style="margin-top:14px">
+<button id="syncSliders" type="button">Reset Sliders to Current Percentages</button>
+</div>
+</div>
+
+<div class="grid4">
+<div class="metric"><div class="label">Scenario Coursework</div><div id="scenarioCoursework" class="value">—</div></div>
+<div class="metric"><div class="label">Scenario Final Grade</div><div id="scenarioFinal" class="value">—</div></div>
+<div class="metric"><div class="label">Scenario Letter</div><div id="scenarioLetter" class="value">—</div></div>
+<div class="metric"><div class="label">Change From Current Coursework</div><div id="change" class="value">—</div></div>
+</div>
+
+<div class="card">
+<h2>4. Points Needed for a Target Percentage</h2>
+<div class="grid3">
+<div class="pointbox">
+<h3>Formative Target</h3>
+<label>Target Percentage<input id="fTargetPct" type="number" min="0" max="100" step="0.1" value="90"></label>
+<div class="scenario" style="margin-top:10px">Need <strong><span id="fTargetPts">—</span></strong> out of <span id="fTargetPossible">—</span>.</div>
+</div>
+<div class="pointbox">
+<h3>Summative Target</h3>
+<label>Target Percentage<input id="sTargetPct" type="number" min="0" max="100" step="0.1" value="90"></label>
+<div class="scenario" style="margin-top:10px">Need <strong><span id="sTargetPts">—</span></strong> out of <span id="sTargetPossible">—</span>.</div>
+</div>
+<div class="pointbox">
+<h3>Final Exam Target</h3>
+<label>Target Percentage<input id="finalTargetPct" type="number" min="0" max="100" step="0.1" value="90"></label>
+<div class="scenario" style="margin-top:10px">Need <strong><span id="finalTargetPts">—</span></strong> out of <span id="finalTargetPossible">—</span>.</div>
+</div>
+</div>
+</div>
+
+<div class="card"><h2>5. Your If–Then Statement</h2><div id="sentence" class="scenario"></div></div>
+
+<div class="card">
+<h2>6. Next Grade Up</h2>
+<div class="grid2">
+<div class="metric"><div class="label">Next Letter Grade</div><div id="nextGrade" class="value">—</div></div>
+<div class="metric"><div class="label">Final Exam % Needed If Coursework Stays the Same</div><div id="neededFinal" class="value">—</div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>7. Compare Common Final Exam Scores</h2>
+<table><thead><tr><th>Final Exam</th><th>Final Course Grade</th><th>Letter</th><th>Change From Coursework</th></tr></thead><tbody id="comparison"></tbody></table>
+</div>
+
+<div class="card">
+<h2>How It Is Calculated</h2>
+<p><strong>Percentage:</strong> Points Earned ÷ Points Possible × 100</p>
+<p><strong>Official Coursework:</strong> (Formative × 30%) + (Summative × 70%)</p>
+<p><strong>Final Course Grade:</strong> (Coursework × 90%) + (Final Exam × 10%)</p>
+<p class="small">A = 90–100, B = 80–89.99, C = 70–79.99, D = 60–69.99, F = below 60.</p>
+</div>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fE=$('fEarned'),fP=$('fPossible'),fPct=$('fPercentInput');
+const sE=$('sEarned'),sP=$('sPossible'),sPct=$('sPercentInput');
+const finE=$('finalEarned'),finP=$('finalPossible'),finPct=$('finalPercentInput');
+const cE=$('comboEarnedInput'),cP=$('comboPossibleInput'),cPct=$('comboPercentInput');
+
+const fs=$('formativeSlider'),ss=$('summativeSlider'),fins=$('finalSlider'),cs=$('combinedSlider');
+
+function n(v){if(v===''||v===null||typeof v==='undefined')return null;const x=parseFloat(v);return Number.isFinite(x)?x:null}
+function clampPct(v){const x=n(v);return x===null?null:Math.max(0,Math.min(100,x))}
+function letter(g){if(g===null||!Number.isFinite(g))return '—';return g>=90?'A':g>=80?'B':g>=70?'C':g>=60?'D':'F'}
+function course(f,s){return (f===null||s===null)?null:f*.30+s*.70}
+function total(c,fin){return (c===null||fin===null)?null:c*.90+fin*.10}
+function fmt(v){return v===null||!Number.isFinite(v)?'—':v.toFixed(1)}
+
+let internal=false;
+let comboInternal=false;
+
+function pointsToPct(eField,pField,pctField){
+ if(internal)return; internal=true;
+ const e=n(eField.value),p=n(pField.value);
+ pctField.value=(e!==null&&p!==null&&p>0)?(e/p*100).toFixed(1):'';
+ internal=false; updateAll(false);
+}
+function pctToPoints(pctField,pField,eField){
+ if(internal)return; internal=true;
+ const pct=clampPct(pctField.value),p=n(pField.value);
+ if(pct!==null&&p!==null&&p>0)eField.value=(pct/100*p).toFixed(1);
+ else if(pctField.value==='')eField.value='';
+ internal=false; updateAll(false);
+}
+function updateComboFromCategories(){
+ if(comboInternal)return;
+ comboInternal=true;
+ const fe=n(fE.value),fp=n(fP.value),se=n(sE.value),sp=n(sP.value);
+ cE.value=(fe!==null&&se!==null)?(fe+se).toFixed(1):'';
+ cP.value=(fp!==null&&sp!==null)?(fp+sp).toFixed(1):'';
+ const ce=n(cE.value),cp=n(cP.value);
+ cPct.value=(ce!==null&&cp!==null&&cp>0)?(ce/cp*100).toFixed(1):'';
+ comboInternal=false;
+}
+function comboPointsToPct(){
+ if(comboInternal)return; comboInternal=true;
+ const e=n(cE.value),p=n(cP.value);
+ cPct.value=(e!==null&&p!==null&&p>0)?(e/p*100).toFixed(1):'';
+ comboInternal=false; updateAll(false);
+}
+function comboPctToPoints(){
+ if(comboInternal)return; comboInternal=true;
+ const pct=clampPct(cPct.value),p=n(cP.value);
+ if(pct!==null&&p!==null&&p>0)cE.value=(pct/100*p).toFixed(1);
+ else if(cPct.value==='')cE.value='';
+ comboInternal=false; updateAll(false);
+}
+
+function currentVals(){return {fp:clampPct(fPct.value),sp:clampPct(sPct.value),fip:clampPct(finPct.value),cpct:clampPct(cPct.value)}}
+
+function setMarker(lineId,labelId,pct,text){
+ const line=$(lineId),lab=$(labelId);
+ if(pct===null){line.style.display='none';lab.style.display='none';return}
+ const pos=Math.max(0,Math.min(100,pct));
+ line.style.display='block';lab.style.display='block';
+ line.style.left=pos+'%';lab.style.left=pos+'%';lab.textContent=text;
+}
+function pointsText(pct,possible){
+ return (pct!==null&&possible!==null)?`${(pct/100*possible).toFixed(1)} / ${possible.toFixed(1)} pts`:'points unavailable';
+}
+
+function syncSliders(){
+ const {fp,sp,fip,cpct}=currentVals();
+ if(fp!==null)fs.value=Math.round(fp);
+ if(sp!==null)ss.value=Math.round(sp);
+ if(fip!==null)fins.value=Math.round(fip);
+ if(cpct!==null)cs.value=Math.round(cpct);
+ updateScenario();
+}
+
+function updateTargets(){
+ const fp=n(fP.value),sp=n(sP.value),fip=n(finP.value);
+ const ft=clampPct($('fTargetPct').value),st=clampPct($('sTargetPct').value),fit=clampPct($('finalTargetPct').value);
+ $('fTargetPossible').textContent=fp===null?'—':fp.toFixed(1);
+ $('sTargetPossible').textContent=sp===null?'—':sp.toFixed(1);
+ $('finalTargetPossible').textContent=fip===null?'—':fip.toFixed(1);
+ $('fTargetPts').textContent=(fp!==null&&ft!==null)?(fp*ft/100).toFixed(1):'—';
+ $('sTargetPts').textContent=(sp!==null&&st!==null)?(sp*st/100).toFixed(1):'—';
+ $('finalTargetPts').textContent=(fip!==null&&fit!==null)?(fip*fit/100).toFixed(1):'—';
+}
+
+function updateAll(reset=false){
+ const {fp,sp,fip}=currentVals(),c=course(fp,sp),fg=total(c,fip);
+ $('currentCoursework').textContent=c===null?'—':c.toFixed(1)+'%';
+ $('currentLetter').textContent=letter(c);
+ $('enteredFinalGrade').textContent=fg===null?'—':fg.toFixed(1)+'%';
+ $('enteredFinalLetter').textContent=letter(fg);
+ $('comboWeightedPct').textContent=c===null?'—':c.toFixed(1)+'%';
+ const ce=n(cE.value),cp=n(cP.value);
+ $('comboPointsReference').textContent=(ce!==null&&cp!==null)?`${ce.toFixed(1)} / ${cp.toFixed(1)}`:'—';
+
+ if(c===null){$('nextGrade').textContent='—';$('neededFinal').textContent='—'}
+ else{
+   let next,threshold;
+   if(c>=90){next='Already A';threshold=null}else if(c>=80){next='A';threshold=90}else if(c>=70){next='B';threshold=80}else if(c>=60){next='C';threshold=70}else{next='D';threshold=60}
+   $('nextGrade').textContent=next;
+   if(threshold===null)$('neededFinal').textContent='—';
+   else{const need=(threshold-c*.90)/.10;$('neededFinal').textContent=need>100?'Not possible':Math.max(0,need).toFixed(1)+'%'}
+ }
+ updateTargets();
+ if(reset)syncSliders(); else updateScenario();
+}
+
+function updateScenario(){
+ const {fp,sp}=currentVals(),current=course(fp,sp);
+ let sf=+fs.value, sx=+ss.value, fin=+fins.value;
+
+ if($('lockTogether').checked){
+   const both=+cs.value;
+   sf=both;sx=both;
+   fs.value=both;ss.value=both;
+ }
+
+ const sc=course(sf,sx),fg=total(sc,fin);
+ $('formativeLabel').textContent=sf;
+ $('summativeLabel').textContent=sx;
+ $('finalLabel').textContent=fin;
+ $('combinedSliderLabel').textContent=+cs.value;
+ $('scenarioCoursework').textContent=sc===null?'—':sc.toFixed(1)+'%';
+ $('scenarioFinal').textContent=fg===null?'—':fg.toFixed(1)+'%';
+ $('scenarioLetter').textContent=letter(fg);
+
+ const fPoss=n(fP.value),sPoss=n(sP.value),finPoss=n(finP.value),comboPoss=n(cP.value);
+ setMarker('fMarkerLine','fMarkerLabel',fp,fp===null?'':`Current ${fp.toFixed(1)}%`);
+ setMarker('sMarkerLine','sMarkerLabel',sp,sp===null?'':`Current ${sp.toFixed(1)}%`);
+ const curFin=clampPct(finPct.value);
+ setMarker('finMarkerLine','finMarkerLabel',curFin,curFin===null?'':`Current ${curFin.toFixed(1)}%`);
+ const curCombo=clampPct(cPct.value);
+ setMarker('comboMarkerLine','comboMarkerLabel',curCombo,curCombo===null?'':`Current ${curCombo.toFixed(1)}%`);
+
+ $('fCompare').textContent=`Scenario: ${pointsText(sf,fPoss)} | Current: ${pointsText(fp,fPoss)}`;
+ $('sCompare').textContent=`Scenario: ${pointsText(sx,sPoss)} | Current: ${pointsText(sp,sPoss)}`;
+ $('finCompare').textContent=`Scenario: ${pointsText(fin,finPoss)} | Current: ${pointsText(curFin,finPoss)}`;
+ $('comboCompare').textContent=`Scenario: ${pointsText(+cs.value,comboPoss)} | Current: ${pointsText(curCombo,comboPoss)}`;
+
+ if(current===null||fg===null){$('change').textContent='—';$('sentence').textContent='Enter enough information above to calculate your current Formative and Summative percentages.'}
+ else{
+   const diff=fg-current;$('change').textContent=(diff>=0?'+':'')+diff.toFixed(1);
+   let changeText=Math.abs(diff)<.05?'stay about the same':diff>0?'increase by '+diff.toFixed(1)+' percentage points':'decrease by '+Math.abs(diff).toFixed(1)+' percentage points';
+   $('sentence').textContent=`IF my Formative grade is ${sf}% (${pointsText(sf,fPoss)}), my Summative grade is ${sx}% (${pointsText(sx,sPoss)}), and my Final Exam grade is ${fin}% (${pointsText(fin,finPoss)}), THEN my final course grade will be ${fg.toFixed(1)}% (${letter(fg)}). Compared with my current coursework grade of ${current.toFixed(1)}%, my grade would ${changeText}.`;
+ }
+
+ const tb=$('comparison');tb.innerHTML='';
+ if(current!==null)[0,50,60,70,80,90,100].forEach(score=>{const r=total(current,score),d=r-current,tr=document.createElement('tr');tr.innerHTML=`<td>${score}%</td><td>${r.toFixed(1)}%</td><td>${letter(r)}</td><td>${d>=0?'+':''}${d.toFixed(1)}</td>`;tb.appendChild(tr)});
+}
+
+[fE,fP].forEach(el=>el.addEventListener('input',()=>{pointsToPct(fE,fP,fPct);updateComboFromCategories();updateAll(false)}));
+[sE,sP].forEach(el=>el.addEventListener('input',()=>{pointsToPct(sE,sP,sPct);updateComboFromCategories();updateAll(false)}));
+[finE,finP].forEach(el=>el.addEventListener('input',()=>pointsToPct(finE,finP,finPct)));
+
+fPct.addEventListener('input',()=>{pctToPoints(fPct,fP,fE);updateComboFromCategories();updateAll(false)});
+sPct.addEventListener('input',()=>{pctToPoints(sPct,sP,sE);updateComboFromCategories();updateAll(false)});
+finPct.addEventListener('input',()=>pctToPoints(finPct,finP,finE));
+
+[cE,cP].forEach(el=>el.addEventListener('input',comboPointsToPct));
+cPct.addEventListener('input',comboPctToPoints);
+
+[fs,ss,fins].forEach(el=>el.addEventListener('input',updateScenario));
+cs.addEventListener('input',updateScenario);
+$('lockTogether').addEventListener('change',updateScenario);
+['fTargetPct','sTargetPct','finalTargetPct'].forEach(id=>$(id).addEventListener('input',updateTargets));
+$('syncSliders').addEventListener('click',syncSliders);
+
+pointsToPct(fE,fP,fPct);
+pointsToPct(sE,sP,sPct);
+pointsToPct(finE,finP,finPct);
+updateComboFromCategories();
+syncSliders();
+</script>
+</body>
+</html>
